@@ -1,0 +1,7 @@
+assertion,bad_rows
+Tests with an unknown result,0
+Tests at an unknown station,0
+Defect codes not in the defect list,0
+Timestamps that did not parse,0
+Non-golden serials missing from units,0
+Boards tested at a station after being scrapped earlier,0

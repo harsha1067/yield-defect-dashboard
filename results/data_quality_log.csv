@@ -1,0 +1,11 @@
+check_name,rows_found,action
+Raw test records,44464,Starting point
+Duplicate rows from logger re-sends,440,"Removed (same board, station, tester, time and result)"
+Station names with wrong case or spaces,2223,Trimmed and upper-cased
+Timestamps in MM/DD/YYYY format (tester FCT-02),5666,Converted to ISO YYYY-MM-DD HH:MM:SS
+Result written as P/F or Pass/Fail,3025,Mapped to PASS / FAIL
+Defect codes written as words,103,Mapped to the standard code
+Failures with no defect code,36,"Kept, coded NOT_RECORDED"
+Lower-case serial numbers,865,Upper-cased so they join to the units table
+Golden-board fixture checks mixed in with production,768,"Moved to stg_golden_checks, left out of yield"
+Clean production test records,43256,Used for all analysis

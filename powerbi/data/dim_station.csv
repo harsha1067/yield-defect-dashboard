@@ -1,0 +1,5 @@
+station,station_seq,station_name
+SPI,1,Solder paste inspection
+AOI,2,Automated optical inspection
+ICT,3,In-circuit test
+FCT,4,Functional test

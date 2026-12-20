@@ -1,0 +1,5 @@
+fixture,period,tests,failures,fail_rate,quick_retest_passes,no_fault_found_share
+FX-A,From Nov 2,1881,48,0.0255,0,0.0
+FX-B,From Nov 2,1877,163,0.0868,111,0.681
+FX-A,Before Nov 2,3506,80,0.0228,0,0.0
+FX-B,Before Nov 2,3603,87,0.0241,0,0.0

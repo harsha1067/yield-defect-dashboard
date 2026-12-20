@@ -1,0 +1,5 @@
+station,boards_tested,passed_first_try,fpy,passed_any_try,final_yield,scrapped,tests_per_board
+SPI,10527,10305,0.9789,10522,0.9995,5,1.024
+AOI,10522,10191,0.9685,10500,0.9979,22,1.037
+ICT,10500,10179,0.9694,10489,0.999,11,1.035
+FCT,10489,10303,0.9823,10480,0.9991,9,1.02

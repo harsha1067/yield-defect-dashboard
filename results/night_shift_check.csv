@@ -1,0 +1,5 @@
+station,fail_rate_night,fail_rate_day_swing,z_score
+SPI,0.022,0.0207,0.41
+AOI,0.0342,0.0302,1.07
+ICT,0.0303,0.0307,-0.12
+FCT,0.026,0.0139,4.39

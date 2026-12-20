@@ -1,0 +1,4 @@
+product_code,product_name,layer_count,component_count
+SB-100,Edge server board,10,1150
+SB-200,Storage server board,14,1890
+SB-300,AI compute board,22,3420

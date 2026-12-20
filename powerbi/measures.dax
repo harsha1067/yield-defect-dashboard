@@ -1,0 +1,106 @@
+// =====================================================================
+// DAX measures for the Line 3 quality report
+// Model: see powerbi/README.md (two fact tables, five dimensions)
+// Put these in a measure table, e.g. "_Measures".
+// =====================================================================
+
+
+// ---------- Yield (fact_unit_station: one row per board per station) ----------
+
+Boards Tested =
+COUNTROWS ( fact_unit_station )
+
+Passed First Try =
+SUM ( fact_unit_station[first_pass] )
+
+First Pass Yield =
+DIVIDE ( [Passed First Try], [Boards Tested] )
+
+Final Yield =
+DIVIDE ( SUM ( fact_unit_station[final_pass] ), [Boards Tested] )
+
+Boards Scrapped =
+[Boards Tested] - SUM ( fact_unit_station[final_pass] )
+
+Tests per Board =
+DIVIDE ( SUM ( fact_unit_station[attempts] ), [Boards Tested] )
+
+// Product of the first-pass yields of the stations in the current filter.
+// With no station filter: FPY(SPI) x FPY(AOI) x FPY(ICT) x FPY(FCT).
+Rolled Throughput Yield =
+PRODUCTX (
+    VALUES ( dim_station[station] ),
+    [First Pass Yield]
+)
+
+
+// ---------- Defects (fact_test: one row per test) ----------
+
+Failed Tests =
+CALCULATE ( COUNTROWS ( fact_test ), fact_test[result] = "FAIL" )
+
+Test Fail Rate =
+DIVIDE ( [Failed Tests], COUNTROWS ( fact_test ) )
+
+Defect Share =
+DIVIDE (
+    [Failed Tests],
+    CALCULATE ( [Failed Tests], ALLSELECTED ( dim_defect ) )
+)
+
+// Running share for the Pareto chart: this defect plus every defect with
+// more failures, over all defects in the current selection.
+// Defects with the same count are counted together.
+Cumulative Defect Share =
+VAR CurrentCount = [Failed Tests]
+VAR Defects =
+    ADDCOLUMNS (
+        ALLSELECTED ( dim_defect[defect_code] ),
+        "@failures", [Failed Tests]
+    )
+VAR RunningTotal =
+    SUMX ( FILTER ( Defects, [@failures] >= CurrentCount ), [@failures] )
+RETURN
+    IF (
+        NOT ISBLANK ( CurrentCount ),
+        DIVIDE ( RunningTotal, SUMX ( Defects, [@failures] ) )
+    )
+
+// Failures that passed on a retest within 30 minutes (too soon for a repair).
+Quick Retest Passes =
+SUM ( fact_test[quick_retest_pass] )
+
+No Fault Found Share =
+DIVIDE ( [Quick Retest Passes], [Failed Tests] )
+
+
+// ---------- p-chart (use with a station and product filter, dates on the axis) ----------
+
+Defective Share =
+VAR fpy = [First Pass Yield]
+RETURN
+    IF ( NOT ISBLANK ( fpy ), 1 - fpy )
+
+// Centre line: defective share over the baseline weeks (Sep 7 - Oct 18),
+// keeping the station and product filters but ignoring the date on the axis.
+P Bar =
+CALCULATE (
+    [Defective Share],
+    REMOVEFILTERS ( dim_date ),
+    dim_date[spc_period] = "Baseline"
+)
+
+UCL =
+VAR p = [P Bar]
+VAR n = [Boards Tested]
+RETURN
+    IF ( n > 0, p + 3 * SQRT ( p * ( 1 - p ) / n ) )
+
+LCL =
+VAR p = [P Bar]
+VAR n = [Boards Tested]
+RETURN
+    IF ( n > 0, MAX ( 0, p - 3 * SQRT ( p * ( 1 - p ) / n ) ) )
+
+Above UCL =
+IF ( [Defective Share] > [UCL], 1, 0 )

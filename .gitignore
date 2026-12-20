@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+data/line_yield.db
+.ipynb_checkpoints/

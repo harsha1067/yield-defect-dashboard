@@ -1,0 +1,4 @@
+shift,shift_seq,hours
+Day,1,06:00-14:00
+Swing,2,14:00-22:00
+Night,3,22:00-06:00

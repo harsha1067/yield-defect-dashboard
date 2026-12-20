@@ -1,0 +1,18 @@
+defect_code,description,category,station
+INSUFFICIENT_PASTE,Too little solder paste on pad,Print,SPI
+EXCESS_PASTE,Too much solder paste on pad,Print,SPI
+PASTE_OFFSET,Paste printed off the pad,Print,SPI
+SOLDER_BRIDGE,Solder joins two neighbouring pins,Solder,AOI
+INSUFFICIENT_SOLDER,Weak or incomplete solder joint,Solder,AOI
+MISSING_COMPONENT,Part not placed,Placement,AOI
+TOMBSTONE,Chip part standing on one end,Placement,AOI
+POLARITY,Part placed the wrong way round,Placement,AOI
+COMPONENT_SHIFT,Part moved off its pads,Placement,AOI
+OPEN_CIRCUIT,No electrical connection where one is expected,Electrical,ICT
+SHORT_CIRCUIT,Unwanted connection between nets,Electrical,ICT
+WRONG_VALUE,Part measures outside its value,Electrical,ICT
+BOOT_FAIL,Board does not boot,Functional,FCT
+MEMORY_FAIL,Memory test fails,Functional,FCT
+PCIE_LINK_FAIL,PCIe link does not train,Functional,FCT
+POWER_RAIL_FAIL,Voltage rail out of range,Functional,FCT
+THERMAL_FAIL,Temperature limit exceeded under load,Functional,FCT
